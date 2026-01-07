@@ -1,13 +1,16 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import { Provider } from "react-redux";
 import HeaderLayout from "./components/HeaderLayout";
 import BodyLayout from "./components/BodyLayout";
 import AboutUsLayout from "./components/AboutUsLayout";
 import ContactUsLayout from "./components/ContactUsLayout";
 import NoRouteLayout from "./components/NoRouteLayout";
 import ResturantMenuLayout from "./components/ResturantMenuLayout";
+import CartLayout from "./components/CartLayout";
 import UserContext from "./utils/UserContext";
+import appStore from "./utils/appStore";
 // import Grocery from "./components/Grocery";
 
 //Dynamic Bundling
@@ -32,17 +35,19 @@ const AppLayout = () => {
 
   return (
     /*before the UserContext value is Default value*/
-    <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
-      {/*After this the value of UserContext is Saloni Dogra*/}
-      <div className="app">
-        {/* <UserContext.Provider value={{ loggedInUser: "Anmol Dogra" }}> */}
-          {/*After this the value of UserContext is Saloni Dogra*/}
-          <HeaderLayout />
-        {/* </UserContext.Provider> */}
-        {/** Outlet basically replace the component according to the route */}
-        <Outlet />
-      </div>
-    </UserContext.Provider>
+   <Provider store={appStore}>
+      <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+        {/*After this the value of UserContext is Saloni Dogra*/}
+        <div className="app">
+          {/* <UserContext.Provider value={{ loggedInUser: "Anmol Dogra" }}> */}
+            {/*After this the value of UserContext is Saloni Dogra*/}
+            <HeaderLayout />
+          {/* </UserContext.Provider> */}
+          {/** Outlet basically replace the component according to the route */}
+          <Outlet />
+        </div>
+      </UserContext.Provider>
+   </Provider> 
   )
 }
 
@@ -69,6 +74,9 @@ const AppRouter = createBrowserRouter([
       {
         path: "/grocery",
         element: <Suspense fallback={<div>Loading...</div>}><Grocery /></Suspense>
+      },
+      {
+        path: "/cart", element: <CartLayout />
       },
     ],
     errorElement: <NoRouteLayout />

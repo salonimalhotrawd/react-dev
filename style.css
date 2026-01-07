@@ -231,7 +231,9 @@ a{
 
 .res-data {
     display: block;
-    margin: 10px 0px;
+    font-size: 14px;
+    font-family: sans-serif;
+    margin: 4px 0px;
 }
 
 .res-name{
@@ -250,4 +252,34 @@ a{
     display: flex;
     margin: 0 0 20px 6px;
     border: 1px solid #8d6464;
+}
+
+.list-cart{
+    position: relative;
+    right: 26px;
+    font-size: 25px;
+    bottom: 5px;
+    cursor: pointer;
+}
+
+.cart-table{
+    margin-top:12px;
+}
+
+.cart-title {
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.cart-list{
+    display:flex;
+}
+
+.cart-logo{
+  width:100px;
+  margin-right: auto;
+}
+
+.cat-name{
+   margin-right: auto;
 }

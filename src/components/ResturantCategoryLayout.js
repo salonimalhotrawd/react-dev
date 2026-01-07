@@ -8,7 +8,6 @@ const ResturantCategoryLayout = ({res,showCatItems,callSetShowIndex}) => {
 
     const handleAccordionClick = () => {
         //setShowAccordion(!showAccordion);
-
         //It is now an controllable component which is controlled by their parent
         callSetShowIndex();
     }

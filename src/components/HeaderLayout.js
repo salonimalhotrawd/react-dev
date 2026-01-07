@@ -4,6 +4,7 @@ import { LOGO_URL } from "../utils/constants";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import Grocery from './Grocery';
 import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 
 const HeaderLayout = () => {
     /**
@@ -34,6 +35,8 @@ const HeaderLayout = () => {
 
     const {loggedInUser} = useContext(UserContext);
 
+    const cartItems = useSelector((store) => store.cart.items);
+
     return (
         <div className="header">
             <div className="logo-container">
@@ -55,7 +58,7 @@ const HeaderLayout = () => {
                         <Link to="/grocery">Grocery</Link>
                     </li>
                     <li>
-                        <Link to="/">Cart</Link>
+                        <Link to="/cart">Cart ({cartItems.length})</Link>
                     </li>
                     <button className="lgn-btn btn btn-primary" onClick={
                         () => {

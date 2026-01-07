@@ -12,7 +12,8 @@ const useResturantMenu = (resId) => {
         const apiUrl = MENU_API_URL + resId;
         const resData = await fetch(apiUrl);
 
-        const jsonResponse = await resData.json();
+        const jsonResponse = await resData?.json();
+        console.warn(jsonResponse, 'dfffffffffffffffffffff', resData);
         setResMenu(jsonResponse?.data);
     };
 

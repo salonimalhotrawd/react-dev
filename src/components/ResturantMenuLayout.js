@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { MENU_API_URL } from "../utils/constants";
 import ShimmerCompLayout from "./Shimmer";
 import useResturantMenu from "../utils/useResturantMenu";
 import ResturantCategoryLayout from "./ResturantCategoryLayout";
@@ -17,7 +16,6 @@ const ResturantMenuLayout = () => {
 
     //Destructing the Array
     const { text } = resMenu?.cards[0]?.card?.card;
-    const { itemCards } = resMenu?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1].card?.card;
 
     const categoriesFilter = resMenu?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter(
         (cd) => cd?.card?.card?.["@type"] === 'type.googleapis.com/swiggy.presentation.food.v2.ItemCategory'
